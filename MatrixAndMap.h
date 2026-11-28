@@ -23,9 +23,14 @@
     public: 
         Matrix();
         Matrix(int r, int c);
-        void setValue(int row, int col, int val, char c);
-        int getValue(int r, int c) const;
-        void print(int caseNum) const;
+        void setValue(int row, int col, int val, char c, int animal);
+        void setMountain(int row, int col, char c);
+        void setForest(int row, int col, char c);
+        void setPlain(int row, int col, char c);
+        void setDesert(int row, int col, char c);
+        void setOcean(int row, int col, char c);
+        int getValue(int r, int c, int animal) const;
+        void print(int caseNum, int animal) const;
         ~Matrix();
 
         

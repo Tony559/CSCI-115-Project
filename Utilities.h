@@ -8,10 +8,13 @@ class Node {
     public:
         int index;
         int dist;
-        int weight;
+        int weightMonkey;
+        int weightBird;
+        int weightFish;
+        int weightFrog;
         char ch;
         Node(int i, int d);
-        Node(int w, char c);
+        Node(int wm, int wb, int wfi, int wfr, char c);
         Node();
 };
 class PriorityQueue {
@@ -45,7 +48,7 @@ class Graph {
 };
 
 void menuLoop();
-
-
+int verifyCharInput(std::string input);
+void moveCharacter(int character);
 
 #endif

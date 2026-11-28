@@ -45,22 +45,101 @@ Matrix::Matrix(int r, int c) {
 }
 
 // set an element at the given row and column
-void Matrix::setValue(int row, int col, int val, char c) {
-    data[row][col].weight = val;
+void Matrix::setValue(int row, int col, int val, char c, int animal) {
+    if (animal == 1) {
+        data[row][col].weightMonkey = val;
+    }
+    else if (animal == 2) { 
+        data[row][col].weightBird = val;
+    }
+    else if (animal == 3) { 
+        data[row][col].weightFish = val;
+    }
+    else if (animal == 4) { 
+        data[row][col].weightFrog = val;
+    } 
+    else {
+        return;
+    } 
+    
+}
+void Matrix::setMountain(int row, int col, char c) {
+    setValue(row, col, 0, c, 1);        //Monkey
+    setValue(row, col, 1, c, 2);        //Bird
+    setValue(row, col, 0, c, 3);        //Fish
+    setValue(row, col, 0, c, 4);        //Frog
+    data[row][col].ch = c;
+}
+void Matrix::setForest(int row, int col, char c) {
+    setValue(row, col, 1, c, 1);        //Monkey
+    setValue(row, col, 1, c, 2);        //Bird
+    setValue(row, col, 0, c, 3);        //Fish
+    setValue(row, col, 2, c, 4);        //Frog
+    data[row][col].ch = c;
+}
+void Matrix::setPlain(int row, int col, char c) {
+    setValue(row, col, 1, c, 1);        //Monkey
+    setValue(row, col, 1, c, 2);        //Bird
+    setValue(row, col, 0, c, 3);        //Fish
+    setValue(row, col, 3, c, 4);        //Frog
+    data[row][col].ch = c;
+}
+void Matrix::setDesert(int row, int col, char c) {
+    setValue(row, col, 3, c, 1);        //Monkey
+    setValue(row, col, 0, c, 2);        //Bird
+    setValue(row, col, 0, c, 3);        //Fish
+    setValue(row, col, 0, c, 4);        //Frog
+    data[row][col].ch = c;
+}
+void Matrix::setOcean(int row, int col, char c) {
+    setValue(row, col, 0, c, 1);        //Monkey
+    setValue(row, col, 1, c, 2);        //Bird
+    setValue(row, col, 1, c, 3);        //Fish
+    setValue(row, col, 1, c, 4);        //Frog
     data[row][col].ch = c;
 }
 
 // return an element from the matrix
-int Matrix::getValue(int r, int c) const {
-    return data[r][c].weight;
+int Matrix::getValue(int r, int c, int animal) const {
+    if (animal == 1) {
+        return data[r][c].weightMonkey;
+    }
+    else if (animal == 2) { 
+        return data[r][c].weightBird;
+    }
+    else if (animal == 3) { 
+        return data[r][c].weightFish;
+    }
+    else if (animal == 4) { 
+        return data[r][c].weightFrog;
+    } 
+    else {
+        return -1;
+    } 
 }
 
 // print each row of the matrix
-void Matrix::print(int caseNum) const {
+void Matrix::print(int caseNum, int animal) const {
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < cols; j++) {
             if (caseNum == 0) {
-                std::cout << data[i][j].weight << " ";
+                if (animal == 1) { 
+                    std::cout << data[i][j].weightMonkey << " ";
+                }
+                else if (animal == 2) { 
+                    std::cout << data[i][j].weightBird << " ";
+                }
+                else if (animal == 3) { 
+                    std::cout << data[i][j].weightFish << " ";
+                }
+                else if (animal == 4) { 
+                    std::cout << data[i][j].weightFrog << " ";
+                }
+                else {
+                    std::cout << "Invalid Animal " << std::endl; 
+                    return;
+                }
+                
             } 
             else if (caseNum == 1) { 
                 char c = data[i][j].ch;
@@ -142,7 +221,7 @@ Map::Map() {
 }
 Map::Map(std::string file) { 
     weightedMap = fileToWeightedMap(file);
-    weightedMap.print(1);
+    weightedMap.print(1, -1);
 }
 
 Matrix Map::fileToWeightedMap(std::string file) {
@@ -158,27 +237,32 @@ Matrix Map::fileToWeightedMap(std::string file) {
     int col = 0;
 
     while (row < 23 && f.get(c)) {
-        int weight = 0;
+        bool traversed = false;
 
         if (c == '^') {
-            weight = 5;
-        }
-        else if (c == '"') {
-            weight = 4;
-        }
-        else if (c == '.') {
-            weight = 3;
+            result.setMountain(row, col, c);
+            traversed = true;
         }
         else if (c == ' ') {
-            weight = 2;
+            result.setPlain(row, col, c);
+            traversed = true;
+        }
+        else if (c == '"') {
+            result.setForest(row, col, c);
+            traversed = true;
+        }
+        else if (c == '.') {
+            result.setDesert(row, col, c);
+            traversed = true;
         }
         else if (c == '~') {
-            weight = 1;
+            result.setOcean(row, col, c);
+            traversed = true;
         }
 
         // only store terrain characters, skip borders and newlines
-        if (weight != 0) {
-            result.setValue(row, col, weight, c);
+        if (traversed) {
+            
             col++;
 
             // move to the next row after 25 terrain characters

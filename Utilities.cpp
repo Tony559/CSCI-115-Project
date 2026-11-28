@@ -5,10 +5,18 @@ Node::Node(int i, int d) {
     index = i;
     dist = d;  
     ch = '\0'; // fix later
-    weight = -1; // fix later
+    weightMonkey = -1; // fix later
+    weightBird = -1; // fix later
+    weightFish = -1; // fix later
+    weightFrog = -1; // fix later
+    
 }
-Node::Node(int w, char c) {
-    weight = w; 
+Node::Node(int wm, int wb, int wfi, int wfr, char c) {
+
+    weightMonkey = wm; 
+    weightBird = wb; 
+    weightFish = wfi; 
+    weightFrog = wfr;  
     ch = c;
     index = 0; // fix later
     dist = 0; // fix later
@@ -17,7 +25,10 @@ Node::Node() {
     index = 0;
     dist = 0;
     ch = '\0'; // fix later
-    weight = -1; // fix later
+    weightMonkey = -1; // fix later
+    weightBird = -1; // fix later
+    weightFish = -1; // fix later
+    weightFrog = -1; // fix later
     
 }
 
@@ -166,9 +177,33 @@ void menuLoop() {
     std::cout << "=---- 1. Select Map ------=" << std::endl;
     std::cout << "=---- 2. Import Map ------=" << std::endl;
     std::cout << "=---- 3. Start Game ------=" << std::endl;
+    std::cout << "=---- 4. View Rules ------=" << std::endl;
     std::cout << "--------------------------=" << std::endl;
-    std::cout << "=---- 4.   Quit     ------=" << std::endl;
+    std::cout << "=---- 5.   Quit     ------=" << std::endl;
     std::cout << "=-------------------------=" << std::endl;
 }
 
+int verifyCharInput(std::string input) {
+    for (char c : input) {
+        c = tolower(c);
+    }
+    if (input == "monkey") {
 
+    } 
+    else if (input == "bird") {
+
+    } 
+    else if (input == "fish") {
+
+    } 
+    else if (input == "frog"){
+
+    }
+    else { 
+        
+    }
+    
+}
+void moveCharacter(int character) {
+
+}
