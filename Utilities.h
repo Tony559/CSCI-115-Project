@@ -45,6 +45,7 @@ class PriorityQueue {
         bool contains(int index) const;
 };
 
+void clrscr();
 void menuLoop();
 int verifyCharInput(std::string input);
 void moveCharacter(int character);

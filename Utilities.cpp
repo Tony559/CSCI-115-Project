@@ -198,7 +198,11 @@ int verifyCharInput(std::string input) {
 void moveCharacter(int character) {
 
 }
+void clrscr() {
+    std::cout << "\033[2J\033[1;1H";
+}
 void menuLoop() {
+    clrscr();
     std::cout << "=-------------------------=" << std::endl;
     std::cout << "=------- MAIN MENU -------=" << std::endl;
     std::cout << "=-------------------------=" << std::endl;
@@ -209,6 +213,8 @@ void menuLoop() {
     std::cout << "=-------------------------=" << std::endl;
     std::cout << "=      5.   Quit          =" << std::endl;
     std::cout << "=-------------------------=" << std::endl;
+    std::cout << std::endl;
+    std::cout << "Input: ";
 }
 std::string getMenuChoice() {
     std::string choice;
@@ -231,6 +237,7 @@ void startGame() {
 }
 
 std::string importMap() {
+    clrscr();
     std::string fileName;
     std::cout << "Warning: File must keep same format with borders as map1.txt, map2.txt, map3.txt" << std::endl;
     std::cout << "Enter File Name: ";
@@ -239,9 +246,28 @@ std::string importMap() {
 }
 
 void selectMap() {
-
+    clrscr();
+    //choose between map vector, including imported maps from the user
+    
 }
 
 void viewRules() {
-
+    clrscr();
+    std::string buffer;
+    std::cout << "Select a character by typing their name or coordinate in input area." << std::endl;
+    std::cout << std::endl;
+    std::cout << "Example: " << std::endl <<
+                 " Input: Monkey" << std::endl << 
+                 "or" << 
+                 " Input: 1,1" << std::endl;
+    std::cout << "Monkey represented by M" << std::endl;
+    std::cout << " - Monkey cannot occupy ocean or mountain tiles." << std::endl;
+    std::cout << "Bird represented by B" << std::endl;
+    std::cout << " - Bird cannot occupy desert tiles" << std::endl;
+    std::cout << "Fish represented by F" << std::endl;
+    std::cout << " - Fish cannot occupy mountain, plain, forest, or desert tiles." << std::endl;
+    std::cout << "Frog represented by G" << std::endl;
+    std::cout << " - Frog cannot occupy mountain or desert tiles" << std::endl;
+    std::cout << std::endl << "Enter 'c' to continue: " << std::endl;
+    std::cin >> buffer;
 }

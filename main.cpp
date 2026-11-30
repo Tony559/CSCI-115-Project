@@ -31,7 +31,7 @@ int main() {
             importMap();
         } else if (menuInput == "3") {
             selectMap();
-        } else { //menuInput == "4"
+        } else if (menuInput == "4") { //menuInput == "4"
             viewRules();
         } 
     } while (menuInput != "5");
