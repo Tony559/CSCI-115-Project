@@ -1,4 +1,6 @@
 #include "Utilities.h"
+#include "MatrixAndMap.h"
+#include <string>
 #include <iostream>
 
 Node::Node(int i, int d) { 
@@ -170,18 +172,7 @@ bool PriorityQueue::contains(int index) const {
     return index >= 0 && index < capacity && table[index] != -1; // valid index and exists in queue
 }
 
-void menuLoop() {
-    std::cout << "=-------------------------=" << std::endl;
-    std::cout << "=------- MAIN MENU -------=" << std::endl;
-    std::cout << "=-------------------------=" << std::endl;
-    std::cout << "=---- 1. Select Map ------=" << std::endl;
-    std::cout << "=---- 2. Import Map ------=" << std::endl;
-    std::cout << "=---- 3. Start Game ------=" << std::endl;
-    std::cout << "=---- 4. View Rules ------=" << std::endl;
-    std::cout << "--------------------------=" << std::endl;
-    std::cout << "=---- 5.   Quit     ------=" << std::endl;
-    std::cout << "=-------------------------=" << std::endl;
-}
+
 
 int verifyCharInput(std::string input) {
     for (char c : input) {
@@ -202,8 +193,55 @@ int verifyCharInput(std::string input) {
     else { 
         
     }
-    
+    return 1;
 }
 void moveCharacter(int character) {
+
+}
+void menuLoop() {
+    std::cout << "=-------------------------=" << std::endl;
+    std::cout << "=------- MAIN MENU -------=" << std::endl;
+    std::cout << "=-------------------------=" << std::endl;
+    std::cout << "=      1. Start Game      =" << std::endl;
+    std::cout << "=      2. Import Map      =" << std::endl;
+    std::cout << "=      3. Select Map      =" << std::endl;
+    std::cout << "=      4. View Rules      =" << std::endl;
+    std::cout << "=-------------------------=" << std::endl;
+    std::cout << "=      5.   Quit          =" << std::endl;
+    std::cout << "=-------------------------=" << std::endl;
+}
+std::string getMenuChoice() {
+    std::string choice;
+    std::cin >> choice;
+    
+    //validation
+    if (choice == "1" || choice == "2" || choice == "3" || choice == "4" || choice == "5") {
+        return choice;
+    }
+    else {
+        std::cout << "Invalid Menu Selection" << std::endl << "Accepted values: \"1\", \"2\", \"3\", \"4\", \"5\"";
+        std::cout << "Please Try Again.";
+        return "Invalid";
+    }
+}
+
+void startGame() {
+
+    
+}
+
+std::string importMap() {
+    std::string fileName;
+    std::cout << "Warning: File must keep same format with borders as map1.txt, map2.txt, map3.txt" << std::endl;
+    std::cout << "Enter File Name: ";
+    std::cin >> fileName; 
+    return fileName;
+}
+
+void selectMap() {
+
+}
+
+void viewRules() {
 
 }

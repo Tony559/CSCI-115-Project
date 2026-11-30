@@ -1,5 +1,7 @@
 #include <iostream>
 #include <string>
+#include <vector> 
+
 #include "Utilities.h"
 #include "Animal.h"
 #include "MatrixAndMap.h"
@@ -17,18 +19,29 @@ using namespace std;
 
 int main() {
 
-    // string menuInput;
-    // do {
-    //     menuLoop();
-    //     cin >> menuInput;
-    // } while (menuInput != "4");
+    string menuInput;
+    vector<string> mapNames = {"map1.txt", "map2.txt", "map3.txt"};
+    // int currMap = 1;
+    do {
+        menuLoop();
+        menuInput = getMenuChoice();
+        if (menuInput == "1") {
+            startGame();
+        } else if (menuInput == "2") {
+            importMap();
+        } else if (menuInput == "3") {
+            selectMap();
+        } else { //menuInput == "4"
+            viewRules();
+        } 
+    } while (menuInput != "5");
 
     
-    Map m("map1.txt");
-    cout << endl;
-    Map m1("map2.txt");
-	cout << endl;
-    Map m2("map3.txt");
+    // Map m("map1.txt");
+    // cout << endl;
+    // Map m1("map2.txt");
+	// cout << endl;
+    // Map m2("map3.txt");
 }
 
 

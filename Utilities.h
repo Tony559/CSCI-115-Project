@@ -48,5 +48,12 @@ class PriorityQueue {
 void menuLoop();
 int verifyCharInput(std::string input);
 void moveCharacter(int character);
+std::string getMenuChoice();
+
+
+void startGame();
+std::string importMap();
+void selectMap();
+void viewRules();
 
 #endif
