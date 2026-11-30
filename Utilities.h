@@ -43,10 +43,6 @@ class PriorityQueue {
         bool contains(int index) const;
 };
 
-class Graph {
-
-};
-
 void menuLoop();
 int verifyCharInput(std::string input);
 void moveCharacter(int character);
