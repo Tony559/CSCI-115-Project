@@ -17,5 +17,8 @@ Animal.o: Animal.cpp Animal.h
 Graph.o: Graph.cpp Graph.h
 	g++ -c $(WARN) Graph.cpp
 
+clean:
+	rm -f *.o main
+
 
 
