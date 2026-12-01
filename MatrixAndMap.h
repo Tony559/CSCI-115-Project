@@ -34,6 +34,9 @@
 			return data[r][c];
 		}
 
+		int getRows() const {return rows;}
+		int getCols() const {return cols;}
+
         ~Matrix();
         
         
