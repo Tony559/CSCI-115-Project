@@ -47,9 +47,9 @@ public:
     
 };
 class Map {
-private:
-    Matrix weightedMap;
 public:
+    Matrix weightedMap;
+
     Map();
     Map(std::string file);
     Matrix fileToWeightedMap(std::string file);

@@ -36,6 +36,11 @@ int main() {
         } 
     } while (menuInput != "5");
 
+	Map m("map1.txt");
+	Graph g;
+	g.constructGraphFromMatrix(m.weightedMap);
+	g.display();
+
     
     // Map m("map1.txt");
     // cout << endl;

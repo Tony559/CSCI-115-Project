@@ -60,17 +60,18 @@ std::list<std::pair<Node, int>> Graph::getAdjacentVert(Node c) const {
 
 }
 
-//dont use pelease
-/*
+//do use pelease
+
 void Graph::display() const {
 	for(auto pair : adjList) {
-		std::cout << pair.first << " is connected to:\n";
+		std::cout << pair.first << "  is connected to:\n";
 		for(auto c : pair.second) {
-			std::cout << "\t" << c << std::endl;
+			std::cout << "\t" << c.first << std::endl;
+			std::cout << "\tedge weight of " << c.second;
 		}
 	}
 }
-*/
+
 
 
 void Graph::constructGraphFromMatrix(const Matrix& m) {
