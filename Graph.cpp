@@ -72,9 +72,10 @@ void Graph::display() const {
 	for(auto pair : adjList) {
 		std::cout << pair.first << "  is connected to:\n";
 		for(auto c : pair.second) {
-			std::cout << "\t" << c.first << std::endl;
+			std::cout << "\n\t" << c.first << std::endl;
 			std::cout << "\tedge weight of " << c.second;
 		}
+		std::cout << std::endl;
 	}
 }
 

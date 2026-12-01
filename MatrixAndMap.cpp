@@ -54,15 +54,26 @@ Matrix::Matrix(int r, int c) {
 void Matrix::setWeight(int row, int col, int weight, char c, int animal) {
     if (animal == 1) {
         data[row][col].weightMonkey = weight;
+		data[row][col].row = row;
+		data[row][col].col = col;
     }
     else if (animal == 2) { 
-        data[row][col].weightBird = weight;
+        data[row][col].weightBird = weight;	
+		data[row][col].row = row;
+		data[row][col].col = col;
+
     }
     else if (animal == 3) { 
         data[row][col].weightFish = weight;
+		data[row][col].row = row;
+		data[row][col].col = col;
+
     }
     else if (animal == 4) { 
-        data[row][col].weightFrog = weight;
+        data[row][col].weightFrog = weight;	
+		data[row][col].row = row;
+		data[row][col].col = col;
+
     } 
     else {
         return;
