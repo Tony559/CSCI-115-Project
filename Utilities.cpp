@@ -631,6 +631,6 @@ void viewRules() {
     std::cout << " - Fish cannot occupy mountain, plain, forest, or desert tiles." << std::endl;
     std::cout << "Frog represented by G" << std::endl;
     std::cout << " - Frog cannot occupy mountain or desert tiles" << std::endl;
-    std::cout << std::endl << "Enter 'c' to continue: " << std::endl;
+    std::cout << std::endl << "Enter any character to continue: " << std::endl;
     std::getline(std::cin >> std::ws, buffer);
 }
