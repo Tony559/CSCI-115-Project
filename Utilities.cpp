@@ -355,7 +355,7 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
         // Dijkstra fills this from current position to destination
         std::vector<std::pair<int, int>> pi;
 
-        // call your Dijkstra function here to populate pi
+        // call Dijkstra function here to populate pi
         // use the selected animal's updated position as the start
 
         if (currCharacter == "Monkey") {
@@ -631,6 +631,6 @@ void viewRules() {
     std::cout << " - Fish cannot occupy mountain, plain, forest, or desert tiles." << std::endl;
     std::cout << "Frog represented by G" << std::endl;
     std::cout << " - Frog cannot occupy mountain or desert tiles" << std::endl;
-    std::cout << std::endl << "Enter 'c' to continue: " << std::endl;
+    std::cout << std::endl << "Enter any character to continue: " << std::endl;
     std::getline(std::cin >> std::ws, buffer);
 }
