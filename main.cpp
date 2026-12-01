@@ -21,12 +21,12 @@ int main() {
 
     string menuInput;
     vector<string> mapNames = {"map1.txt", "map2.txt", "map3.txt"};
-    int currMap = 1;
+    int currMap = 0;
     do {
         menuLoop();
         menuInput = getMenuChoice();
         if (menuInput == "1") {
-            startGame();
+            startGame(mapNames, currMap);
         } else if (menuInput == "2") {
             importMap();
         } else if (menuInput == "3") {

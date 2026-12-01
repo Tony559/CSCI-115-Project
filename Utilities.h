@@ -55,7 +55,7 @@ void moveCharacter(int character);
 std::string getMenuChoice();
 
 
-void startGame();
+void startGame(std::vector<std::string> mapNames, int currMap);
 std::string importMap();
 int selectMap(std::vector<std::string> mapNames);
 void viewRules();

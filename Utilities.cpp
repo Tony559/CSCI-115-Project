@@ -232,9 +232,55 @@ std::string getMenuChoice() {
     }
 }
 
-void startGame() {
+void startGame(std::vector<std::string> mapNames, int currMap) {
+    // confirmation of game start and map
+    std::string mapName = mapNames.at(currMap);
+    Map m(mapName);
+    m.printColoredMap();
+    std::string input = "";
+    std::cout << "Continue with current map and start game? Y/N"
+              << std::endl;
 
-    
+    while (input != "Y" && input != "y") {
+        std::cin >> input;
+
+        if (input == "N" || input == "n") {
+            return;
+        }
+        else if (input != "Y" && input != "y") {
+            std::cout << "Invalid selection. Enter Y or N:"
+                    << std::endl;
+        }
+    }
+
+    // place characters
+
+        // validate start positions
+
+    // select character
+
+        // validate character selection
+
+    // select coordinate
+
+        // validate coordinate selection
+
+    // use dijkstra to calculate shortest path
+
+        // save path
+
+    // highlight path on map
+        // bool variable saved in map, highlighted or not for printing, higher prio over environment, but char has even higher prio
+        // function that goes to the nodes on the map and updates the bool variable based on saved path pairs
+
+    // loop where space moves the character, update map every time
+
+        // highlighted path will unhighlight once character has gone over it 
+        // define input to stop moving character early
+        // loop end when at the target location or early quit input is detected
+
+    // loop to select character or end game
+
 }
 
 std::string importMap() {
