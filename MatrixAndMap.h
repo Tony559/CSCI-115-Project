@@ -29,6 +29,11 @@
         void updateDispChar(int row, int col, char c);
         void setHighlighted(int row, int col, bool highlighted);
         void print(int caseNum, int animal) const;
+
+		Node& at(int r, int c) {
+			return data[r][c];
+		}
+
         ~Matrix();
         
         
