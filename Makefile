@@ -8,7 +8,7 @@ main: Utilities.o Character.o MatrixAndMap.o Utilities.h Character.h MatrixAndMa
 MatrixAndMap.o: MatrixAndMap.cpp MatrixAndMap.h Character.h Graph.o
 	g++ -c $(WARN) Graph.o MatrixAndMap.cpp
 
-Utilities.o: Utilities.cpp Utilities.h
+Utilities.o: Utilities.cpp Utilities.h Character.h
 	g++ -c $(WARN) Utilities.cpp 
 
 Character.o: Character.cpp Character.h
