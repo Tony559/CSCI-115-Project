@@ -28,7 +28,7 @@ int main() {
         if (menuInput == "1") {
             startGame(mapNames, currMap);
         } else if (menuInput == "2") {
-            importMap();
+            mapNames.push_back(importMap());
         } else if (menuInput == "3") {
             currMap = selectMap(mapNames);
         } else if (menuInput == "4") { //menuInput == "4"
