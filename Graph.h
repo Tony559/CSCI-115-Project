@@ -2,11 +2,29 @@
 #define GRAPH_H
 
 #include <list>
+#include <vector>
 #include <unordered_map>
 
 #include "MatrixAndMap.h"
 #include "Utilities.h"
 
+enum Terrain {
+    HIGH_MOUNTAIN = 0,
+    PLAINS = 1,
+    FOREST = 2,
+    DESERT = 3,
+    OCEAN = 4,
+};
+
+
+const std::vector<std::vector<int>> edgeCost = {
+        // HighMtn, Plain, Forest, Desert, Ocean
+        {  2,       1,     1,      1,      10 }, // From High Mountain
+        {  5,       1,     3,      2,      2  }, // From Plain
+        {  6,       2,     3,      2,      5  }, // From Forest
+        { 10,       2,     3,      2,      3  }, // From Desert
+        { 10,       3,     3,      3,      1  }  // From Ocean
+    };
 
 class Graph {
 

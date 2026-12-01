@@ -30,7 +30,7 @@ public:
     void setHighlighted(int row, int col, bool highlighted);
     void print(int caseNum, int animal) const;
 
-    Node& at(int r, int c) {
+    Node& at(int r, int c) const {
         return data[r][c];
     }
 
@@ -47,9 +47,9 @@ public:
     
 };
 class Map {
-private:
-    Matrix weightedMap;
 public:
+    Matrix weightedMap;
+
     Map();
     Map(std::string file);
     Matrix fileToWeightedMap(std::string file);
