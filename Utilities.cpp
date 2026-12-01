@@ -234,6 +234,7 @@ std::string getMenuChoice() {
 
 void startGame(std::vector<std::string> mapNames, int currMap) {
     // confirmation of game start and map
+    clrscr();
     std::string mapName = mapNames.at(currMap);
     Map m(mapName);
     m.printColoredMap();
@@ -252,7 +253,7 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
                     << std::endl;
         }
     }
-
+    clrscr();
     // place characters
 
         // validate start positions
