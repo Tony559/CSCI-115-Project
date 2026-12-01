@@ -466,8 +466,8 @@ void viewRules() {
     std::cout << std::endl;
     std::cout << "Example: " << std::endl <<
                  " Input: Monkey" << std::endl << 
-                 "or" << 
-                 " Input: 1,1" << std::endl;
+                 "or" << std::endl <<
+                 " Input: (1,1)" << std::endl;
     std::cout << "Monkey represented by M" << std::endl;
     std::cout << " - Monkey cannot occupy ocean or mountain tiles." << std::endl;
     std::cout << "Bird represented by B" << std::endl;
