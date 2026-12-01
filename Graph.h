@@ -4,6 +4,8 @@
 #include <list>
 #include <unordered_map>
 
+//TODO make graph undirected
+
 class Graph {
 
 //Directed graph, by nature
