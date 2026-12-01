@@ -22,6 +22,8 @@
 #define WATERTEXT "38;5;69"
 #define DESERTTEXT "38;5;221"
 
+
+#define ANIMALLIGHT "1;4;38;2;255;255;255"
 //define animal colors
 
 
@@ -149,25 +151,44 @@ void Matrix::print(int caseNum, int animal) const {
                 }
                 
             } 
-            else if (caseNum == 1) { 
+            else if (caseNum == 1) {
                 char c = data[i][j].ch;
+                char display = data[i][j].displayCh;
 
+                std::string background;
+                std::string textColor;
+
+                // choose the terrain colors
                 if (c == '^') {
-                    std::cout << ESC << MOUNTAINBG << ";" << MOUNTAINTEXT << "m" << '^' << RESET;
+                    background = MOUNTAINBG;
+                    textColor = MOUNTAINTEXT;
                 }
                 else if (c == '"') {
-                    std::cout << ESC << FORESTBG << ";" << FORESTTEXT << "m" << '"' << RESET;
+                    background = FORESTBG;
+                    textColor = FORESTTEXT;
                 }
                 else if (c == '.') {
-                    std::cout << ESC << DESERTBG << ";" << DESERTTEXT << "m" << '.' << RESET;
+                    background = DESERTBG;
+                    textColor = DESERTTEXT;
                 }
                 else if (c == ' ') {
-                    std::cout << ESC << PLAINSBG << ";" << MOUNTAINTEXT << "m" << ' ' << RESET;
+                    background = PLAINSBG;
+                    textColor = MOUNTAINTEXT;
                 }
                 else if (c == '~') {
-                    std::cout << ESC << WATERBG << ";" << WATERTEXT << "m" << '~' << RESET;
+                    background = WATERBG;
+                    textColor = WATERTEXT;
                 }
-                std::cout << " ";
+
+                // make animals stand out against their terrain
+                if (display == 'M' || display == 'B' ||
+                    display == 'F' || display == 'G') {
+                    textColor = ANIMALLIGHT;
+                    background = "48;5;0"; // black background for animal tiles
+                }
+
+                std::cout << ESC << background << ";" << textColor
+                        << "m" << display << RESET << " ";
             }
             
         }

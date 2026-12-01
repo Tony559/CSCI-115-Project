@@ -72,6 +72,7 @@ std::string getMenuChoice();
 
 void startGame(std::vector<std::string> mapNames, int currMap);
     std::string selectCharacter(Map m);
+    std::string selectCoordinate(Map m);
 
 std::string importMap();
 int selectMap(std::vector<std::string> mapNames);

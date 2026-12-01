@@ -241,24 +241,23 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
 
     // place characters randomly
         // validate start positions
-        Character monkey;
-        Character bird;
-        Character fish;
-        Character frog;
+    Character monkey;
+    Character bird;
+    Character fish;
+    Character frog;
 
-        m.placeCharacter('M', monkey);
-        m.placeCharacter('B', bird);
-        m.placeCharacter('F', fish);
-        m.placeCharacter('G', frog);
+    m.placeCharacter('M', monkey);
+    m.placeCharacter('B', bird);
+    m.placeCharacter('F', fish);
+    m.placeCharacter('G', frog);
 
     // select character
         // validate character selection
+    m.printColoredMap();
     std::string currCharacter = selectCharacter(m);
-
-        
-
+    
     // select coordinate
-
+    std::string destination = selectCoordinate(m);
         // validate coordinate selection
 
     // use dijkstra to calculate shortest path
@@ -340,6 +339,10 @@ std::string selectCharacter(Map m) {
 
         std::cout << "Invalid input: Valid inputs are Monkey, Bird, Fish, or Frog" << std::endl;
     }
+}
+
+std::string selectCoordinate(Map m) { 
+
 }
 
 std::string importMap() {
