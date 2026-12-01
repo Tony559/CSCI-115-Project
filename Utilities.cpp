@@ -7,6 +7,7 @@
 #include <string>
 #include <cctype>
 #include <sstream>
+#include <utility>
 
 Node::Node(int i, int d) { 
     index = i;
@@ -263,14 +264,42 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
     // use dijkstra to calculate shortest path
 
         // save path
+    
+        std::vector<std::pair<int, int>> pi;
+    // pi.push_back(std::make_pair(0, 0));
+    // pi.push_back(std::make_pair(0, 1));
+    // pi.push_back(std::make_pair(0, 2));
+    // pi.push_back(std::make_pair(0, 3));
 
     // highlight path on map
         // bool variable saved in map, highlighted or not for printing, higher prio over environment, but char has even higher prio
         // function that goes to the nodes on the map and updates the bool variable based on saved path pairs
+       
+        // highlight each coordinate in the path
+        for (const auto& coordinate : pi) {
+            int row = coordinate.first;
+            int col = coordinate.second;
+
+            m.setHighlighted(row, col, true);
+        }
+
+        clrscr();
+        m.printColoredMap();
+
+        // std::cout << "skibidi: ";
+        // std::getline(std::cin >> std::ws, input);
 
     // loop where space moves the character, update map every time
 
         // highlighted path will unhighlight once character has gone over it 
+        //m.setHighlighted(row, col, false);
+
+        /*
+            for (const auto& coordinate : pi) {
+                m.setHighlighted(coordinate.first, coordinate.second, false);
+            }
+
+        */
         // define input to stop moving character early
         // loop end when at the target location or early quit input is detected
 
@@ -341,8 +370,51 @@ std::string selectCharacter(Map m) {
     }
 }
 
-std::string selectCoordinate(Map m) { 
+std::string selectCoordinate(Map& m) {
+    std::string input;
 
+    while (true) {
+        std::cout << "Enter destination coordinates (row,col): ";
+        if (!std::getline(std::cin >> std::ws, input)) {
+            return ""; // stop if input is closed
+        }
+
+        std::istringstream coordinates(input);
+        int row, col;
+        char opening, comma, closing;
+
+        // check the format: (row,col)
+        if (coordinates >> opening >> row >> comma >> col >> closing) {
+            coordinates >> std::ws;
+
+            // check punctuation, extra text, and map boundaries
+            if (opening == '(' && comma == ',' && closing == ')' &&
+                coordinates.eof() &&
+                row >= 0 && row < 23 && col >= 0 && col < 28) {
+
+                char character = m.getCurrChar(row, col);
+
+                // destination must not contain an animal
+                if (character != 'M' && character != 'B' &&
+                    character != 'F' && character != 'G') {
+
+                    return "(" + std::to_string(row) + "," +
+                           std::to_string(col) + ")";
+                }
+
+                std::cout << "Invalid input: An animal occupies that coordinate."
+                          << std::endl;
+            }
+            else {
+                std::cout << "Invalid input: Use (row,col) with rows 0-22 "
+                             "and columns 0-27." << std::endl;
+            }
+        }
+        else {
+            std::cout << "Invalid input: Enter coordinates in (row,col) format."
+                      << std::endl;
+        }
+    }
 }
 
 std::string importMap() {

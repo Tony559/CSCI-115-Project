@@ -180,12 +180,18 @@ void Matrix::print(int caseNum, int animal) const {
                     textColor = WATERTEXT;
                 }
 
-                // make animals stand out against their terrain
+                // animals have priority over the highlighted path
                 if (display == 'M' || display == 'B' ||
                     display == 'F' || display == 'G') {
+
                     textColor = ANIMALLIGHT;
-                    background = "48;5;0"; // black background for animal tiles
+                    background = "48;5;0"; // black
                 }
+                else if (data[i][j].highlighted) {
+                    background = "48;5;226"; // yellow
+                    textColor = "38;5;0";    // black
+                    display = '*';          // makes the path visible even on plains
+}
 
                 std::cout << ESC << background << ";" << textColor
                         << "m" << display << RESET << " ";
@@ -368,4 +374,14 @@ void Map::placeCharacter(char c, Character& character) {
     character.posXCurrent = row;
     character.posYCurrent = col;
 
+}
+
+void Matrix::setHighlighted(int row, int col, bool highlighted) {
+    if (row >= 0 && row < rows && col >= 0 && col < cols) {
+        data[row][col].highlighted = highlighted;
+    }
+}
+
+void Map::setHighlighted(int row, int col, bool highlighted) {
+    weightedMap.setHighlighted(row, col, highlighted);
 }

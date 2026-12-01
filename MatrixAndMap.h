@@ -27,9 +27,10 @@
         char getOldNodeChar(int row, int col);
         int getValue(int r, int c, int animal) const;
         void updateDispChar(int row, int col, char c);
+        void setHighlighted(int row, int col, bool highlighted);
         void print(int caseNum, int animal) const;
         ~Matrix();
-
+        
         
 
         
@@ -48,6 +49,7 @@
         char getCurrChar(int row, int col);
         char getOriginalChar(int row, int col);
         void placeCharacter(char c, Character& character);
+        void setHighlighted(int row, int col, bool highlighted);
     };
 
 

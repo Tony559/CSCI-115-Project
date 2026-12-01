@@ -21,6 +21,8 @@ class Node {
         int weightFrog;
         char displayCh;
         char ch;
+        bool highlighted = false;
+
         Node(int i, int d);
         Node(int wm, int wb, int wfi, int wfr, char c);
         Node();
@@ -72,7 +74,7 @@ std::string getMenuChoice();
 
 void startGame(std::vector<std::string> mapNames, int currMap);
     std::string selectCharacter(Map m);
-    std::string selectCoordinate(Map m);
+    std::string selectCoordinate(Map& m);
 
 std::string importMap();
 int selectMap(std::vector<std::string> mapNames);
