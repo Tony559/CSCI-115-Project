@@ -4,6 +4,8 @@
 #include <list>
 #include <unordered_map>
 
+#include "Utilities.h"
+
 //TODO make graph undirected
 
 class Graph {
@@ -12,21 +14,21 @@ class Graph {
 
 public:
 //maps vertices to all their connections
-std::unordered_map<char, std::list<char>> adjList;
+std::unordered_map<Node, std::list<Node>> adjList;
 
 
 
 
-void insert(char c); //inserts a vertice
-void insert(char c, std::list<char> edges);
-void insertEdge(char c, char toInsert);
+void insert(Node c); //inserts a vertice
+void insert(Node c, std::list<Node> edges);
+void insertEdge(Node c, Node toInsert);
 
-void removeEdge(char c, char toRemove);
-void remove(char c); //Removes a verticie
+void removeEdge(Node c, Node toRemove);
+void remove(Node c); //Removes a verticie
 
-std::pair<char, char> getEdge(char c, char d) const;
+std::pair<Node, Node> getEdge(Node c, Node d) const;
 
-std::list<char> getAdjacentVert(char c) const;
+std::list<Node> getAdjacentVert(Node c) const;
 
 void display() const;
 
