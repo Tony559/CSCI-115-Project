@@ -4,7 +4,10 @@
 #include <list>
 #include <unordered_map>
 
+
+#include "MatrixAndMap.h"
 #include "Utilities.h"
+
 
 //TODO make graph undirected
 
@@ -31,6 +34,8 @@ std::pair<Node, Node> getEdge(Node c, Node d) const;
 std::list<Node> getAdjacentVert(Node c) const;
 
 void display() const;
+
+void constructGraphFromMatrix(const Matrix& m);
 
 
 };
