@@ -78,67 +78,37 @@ void Graph::display() const {
 	}
 }
 
-
+Terrain charToTerrain(char c) {
+    switch (c) {
+        case ' ':  return PLAINS;
+        case '^':  return HIGH_MOUNTAIN;
+        case '\"': return FOREST;
+        case '~':  return OCEAN;
+        case '.': return DESERT; 
+        default:   return PLAINS;
+    }
+}
 
 void Graph::constructGraphFromMatrix(const Matrix& m) {
-	//23 col, 28 row our map size
-	//rows is y and cols is x
-	Terrain from = PLAINS;
-	Terrain to = PLAINS;
-	for(int y = 0; y < m.getRows(); y++) {
-		for(int x = 0; x < m.getCols(); x++) {
-			int up, down, left, right;
-			up = y - 1; down = y + 1;
-			right = x + 1; left = x - 1;
+    //directional offsets: up, down, left, right
+    const int dy[4] = {-1, 1, 0, 0};
+    const int dx[4] = {0, 0, -1, 1};
 
-			char c = m.at(y,x).ch;
-			if(c == ' ') from = PLAINS;
-			else if(c == '^') from = HIGH_MOUNTAIN;
-			else if(c == '\"') from = FOREST;
-			else if(c == '~') from = OCEAN;
+    for (int y = 0; y < m.getRows(); y++) {
+        for (int x = 0; x < m.getCols(); x++) {
+            Terrain from = charToTerrain(m.at(y, x).ch);
 
-			if(up > 0) { //up case, top row
-			//	std::cout << "up case\n";
-				char c = m.at(up,x).ch;
-				if(c == ' ') to = PLAINS;
-				else if(c == '^') to = HIGH_MOUNTAIN;
-				else if(c == '\"') to = FOREST;
-				else if(c == '~') to = OCEAN;
-				this->insert(m.at(y,x), m.at(up, x), edgeCost[from][to]);
+            for (int i = 0; i < 4; i++) {
+                int ny = y + dy[i];
+                int nx = x + dx[i];
 
-
-			}
-			if(down < m.getRows() - 1) { //down case, bottom rowi
-		//		std::cout << "down case\n";
-				char c = m.at(down,x).ch;
-				if(c == ' ') to = PLAINS;
-				else if(c == '^') to = HIGH_MOUNTAIN;
-				else if(c == '\"') to = FOREST;
-				else if(c == '~') to = OCEAN;
-
-				this->insert(m.at(y,x), m.at(down, x), edgeCost[from][to]);
-			}			
-			if(left > 0) { // left side
-			//	std::cout << "left case\n";
-				char c = m.at(y,left).ch;
-				if(c == ' ') to = PLAINS;
-				else if(c == '^') to = HIGH_MOUNTAIN;
-				else if(c == '\"') to = FOREST;
-				else if(c == '~') to = OCEAN;
-				this->insert(m.at(y,x),m.at(y,left), edgeCost[from][to]);
-			}
-			if(right < m.getRows() - 1) { //right side
-			//	std::cout << "right case\n";
-				char c = m.at(y,right).ch;
-				if(c == ' ') to = PLAINS;
-				else if(c == '^') to = HIGH_MOUNTAIN;
-				else if(c == '\"') to = FOREST;
-				else if(c == '~') to = OCEAN;
-
-				this->insert(m.at(y,x), m.at(y,right), edgeCost[from][to]);
-			}
-		}
-	}
-}
+                //bounds check for both rows (y) and columns (x)
+                if (ny >= 0 && ny < m.getRows() && nx >= 0 && nx < m.getCols()) {
+                    Terrain to = charToTerrain(m.at(ny, nx).ch);
+                    this->insert(m.at(y, x), m.at(ny, nx), edgeCost[from][to]);
+                }
+            }
+        }
+    }}
 
 
