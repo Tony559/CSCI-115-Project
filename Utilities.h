@@ -5,6 +5,7 @@
 #include <vector>
 #include <string>
 #include <utility>
+#include <iostream>
 
 class Map;
 class Character;
@@ -31,6 +32,11 @@ class Node {
 
 		bool operator==(const Node& other) const {
 			return row == other.row && col == other.col && ch == other.ch;
+		}
+
+		friend std::ostream& operator<<(std::ostream& os, const Node& other) {
+			os << "Char: " << other.ch << " | row, col " << other.row << " " << other.col;
+			return os;
 		}
 };
 struct NodeHash {

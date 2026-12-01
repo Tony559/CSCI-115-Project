@@ -30,7 +30,7 @@ public:
     void setHighlighted(int row, int col, bool highlighted);
     void print(int caseNum, int animal) const;
 
-    Node& at(int r, int c) {
+    Node& at(int r, int c) const {
         return data[r][c];
     }
 
