@@ -3,6 +3,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <cctype>
 
 Node::Node(int i, int d) { 
     index = i;
@@ -175,27 +176,7 @@ bool PriorityQueue::contains(int index) const {
 
 
 
-int verifyCharInput(std::string input) {
-    for (char c : input) {
-        c = tolower(c);
-    }
-    if (input == "monkey") {
 
-    } 
-    else if (input == "bird") {
-
-    } 
-    else if (input == "fish") {
-
-    } 
-    else if (input == "frog"){
-
-    }
-    else { 
-        
-    }
-    return 1;
-}
 void moveCharacter(int character) {
 
 }
@@ -219,7 +200,7 @@ void menuLoop() {
 }
 std::string getMenuChoice() {
     std::string choice;
-    std::cin >> choice;
+    std::getline(std::cin >> std::ws, choice);
     
     //validation
     if (choice == "1" || choice == "2" || choice == "3" || choice == "4" || choice == "5") {
@@ -243,7 +224,7 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
               << std::endl;
 
     while (input != "Y" && input != "y") {
-        std::cin >> input;
+        std::getline(std::cin >> std::ws, input);
 
         if (input == "N" || input == "n") {
             return;
@@ -254,13 +235,15 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
         }
     }
     clrscr();
-    // place characters
 
+    // place characters randomly
         // validate start positions
 
     // select character
-
         // validate character selection
+    std::string currCharacter = selectCharacter();
+
+        
 
     // select coordinate
 
@@ -284,12 +267,46 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
 
 }
 
+std::string selectCharacter() {
+    std::string input;
+
+    while (true) {
+        std::cout << "Enter a character name or coordinates (row,col): ";
+        if (!std::getline(std::cin >> std::ws, input)) {
+            return ""; // stop if input is closed
+        }
+
+        // convert input to lowercase
+        for (char& letter : input) {
+            letter = std::tolower(static_cast<char>(letter));
+        }
+
+        if (input == "monkey") {
+            return "Monkey";
+        }
+        else if (input == "bird") {
+            return "Bird";
+        }
+        else if (input == "fish") {
+            return "Fish";
+        }
+        else if (input == "frog") {
+            return "Frog";
+        }
+        else if (input.front() == '(' && input.back() == ')') {
+            // TODO: validate coordinates and find the character
+        }
+
+        std::cout << "Invalid input: Valid inputs are Monkey, Bird, Fish, or Frog" << std::endl;
+    }
+}
+
 std::string importMap() {
     clrscr();
     std::string fileName;
     std::cout << "Warning: File must keep same format with borders as map1.txt, map2.txt, map3.txt" << std::endl;
     std::cout << "Enter File Name: ";
-    std::cin >> fileName; 
+    std::getline(std::cin >> std::ws, fileName);
     return fileName;
 }
 
@@ -319,7 +336,7 @@ int selectMap(std::vector<std::string> mapNames) {
                   << "Enter 'q' to view previous map" << std::endl
                   << "Enter 'e' to view next map" << std::endl;
         std::cout << "Input: ";
-        std::cin >> input;
+        std::getline(std::cin >> std::ws, input);
         
     }
     return n;
@@ -344,5 +361,5 @@ void viewRules() {
     std::cout << "Frog represented by G" << std::endl;
     std::cout << " - Frog cannot occupy mountain or desert tiles" << std::endl;
     std::cout << std::endl << "Enter 'c' to continue: " << std::endl;
-    std::cin >> buffer;
+    std::getline(std::cin >> std::ws, buffer);
 }

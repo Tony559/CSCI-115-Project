@@ -63,12 +63,13 @@ class PriorityQueue {
 
 void clrscr();
 void menuLoop();
-int verifyCharInput(std::string input);
 void moveCharacter(int character);
 std::string getMenuChoice();
 
 
 void startGame(std::vector<std::string> mapNames, int currMap);
+    std::string selectCharacter();
+
 std::string importMap();
 int selectMap(std::vector<std::string> mapNames);
 void viewRules();
