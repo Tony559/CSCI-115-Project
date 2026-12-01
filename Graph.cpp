@@ -1,4 +1,4 @@
-#include "graph.h"
+#include "Graph.h"
 
 #include <iostream>
 
@@ -13,7 +13,7 @@ void Graph::insert(Node c, std::list<Node> li) {
 
 void Graph::insertEdge(Node c, Node toInsert) {
 	if(adjList.find(c) == adjList.end()) {
-		std::cout << "Vertice " << c << " does not exist." << std::endl;
+//		std::cout << "Vertice " << c << " does not exist." << std::endl;
 		return;
 	}
 
@@ -22,7 +22,7 @@ void Graph::insertEdge(Node c, Node toInsert) {
 
 void Graph::removeEdge(Node c, Node toRemove) {
 	if(adjList.find(c) == adjList.end()) {
-		std::cout << "Vertice " << c << " does not exist." << std::endl;
+	//	std::cout << "Vertice " << c << " does not exist." << std::endl;
 		return;
 	}
 
@@ -42,20 +42,20 @@ std::pair<Node, Node> Graph::getEdge(Node c, Node d) const {
 	//Get the edge between c and d
 
 	if(adjList.find(c) == adjList.end()) {
-		std::cout << "Vertice " << c << " does not exist." << std::endl;
-		return {0,0};
+		//std::cout << "Vertice " << c << " does not exist." << std::endl;
+		return {{0,0},{0,0}};
 	}
 	//c doesn't exist return 0 0
 
 	for(const auto& q : adjList.at(c)) {
 		if(q == d) return {c, d};
 	}
-	std::cout << "No edge exists between, " << c << " and " << d << std::endl;
-	return {0, 0};	
+//	std::cout << "No edge exists between, " << c << " and " << d << std::endl;
+	return {{0,0}, {0,0}};	
 }
 
 std::list<Node> Graph::getAdjacentVert(Node c) const {
-	if(adjList.find(c) == adjList.end()) return {0,0};
+	if(adjList.find(c) == adjList.end()) return {};
 	return adjList.at(c);
 
 }
