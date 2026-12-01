@@ -1,5 +1,7 @@
 #include "Utilities.h"
 #include "MatrixAndMap.h"
+#include "Character.h"
+
 #include <iostream>
 #include <vector>
 #include <string>
@@ -243,7 +245,7 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
         Character bird;
         Character fish;
         Character frog;
-        
+
         m.placeCharacter('M', monkey);
         m.placeCharacter('B', bird);
         m.placeCharacter('F', fish);
