@@ -45,18 +45,18 @@ Matrix::Matrix(int r, int c) {
 }
 
 // set an element at the given row and column
-void Matrix::setValue(int row, int col, int val, char c, int animal) {
+void Matrix::setWeight(int row, int col, int weight, char c, int animal) {
     if (animal == 1) {
-        data[row][col].weightMonkey = val;
+        data[row][col].weightMonkey = weight;
     }
     else if (animal == 2) { 
-        data[row][col].weightBird = val;
+        data[row][col].weightBird = weight;
     }
     else if (animal == 3) { 
-        data[row][col].weightFish = val;
+        data[row][col].weightFish = weight;
     }
     else if (animal == 4) { 
-        data[row][col].weightFrog = val;
+        data[row][col].weightFrog = weight;
     } 
     else {
         return;
@@ -64,38 +64,38 @@ void Matrix::setValue(int row, int col, int val, char c, int animal) {
     
 }
 void Matrix::setMountain(int row, int col, char c) {
-    setValue(row, col, 0, c, 1);        //Monkey
-    setValue(row, col, 1, c, 2);        //Bird
-    setValue(row, col, 0, c, 3);        //Fish
-    setValue(row, col, 0, c, 4);        //Frog
+    setWeight(row, col, 0, c, 1);        //Monkey
+    setWeight(row, col, 1, c, 2);        //Bird
+    setWeight(row, col, 0, c, 3);        //Fish
+    setWeight(row, col, 0, c, 4);        //Frog
     data[row][col].ch = c;
 }
 void Matrix::setForest(int row, int col, char c) {
-    setValue(row, col, 1, c, 1);        //Monkey
-    setValue(row, col, 1, c, 2);        //Bird
-    setValue(row, col, 0, c, 3);        //Fish
-    setValue(row, col, 2, c, 4);        //Frog
+    setWeight(row, col, 1, c, 1);        //Monkey
+    setWeight(row, col, 1, c, 2);        //Bird
+    setWeight(row, col, 0, c, 3);        //Fish
+    setWeight(row, col, 2, c, 4);        //Frog
     data[row][col].ch = c;
 }
 void Matrix::setPlain(int row, int col, char c) {
-    setValue(row, col, 1, c, 1);        //Monkey
-    setValue(row, col, 1, c, 2);        //Bird
-    setValue(row, col, 0, c, 3);        //Fish
-    setValue(row, col, 3, c, 4);        //Frog
+    setWeight(row, col, 1, c, 1);        //Monkey
+    setWeight(row, col, 1, c, 2);        //Bird
+    setWeight(row, col, 0, c, 3);        //Fish
+    setWeight(row, col, 3, c, 4);        //Frog
     data[row][col].ch = c;
 }
 void Matrix::setDesert(int row, int col, char c) {
-    setValue(row, col, 3, c, 1);        //Monkey
-    setValue(row, col, 0, c, 2);        //Bird
-    setValue(row, col, 0, c, 3);        //Fish
-    setValue(row, col, 0, c, 4);        //Frog
+    setWeight(row, col, 3, c, 1);        //Monkey
+    setWeight(row, col, 0, c, 2);        //Bird
+    setWeight(row, col, 0, c, 3);        //Fish
+    setWeight(row, col, 0, c, 4);        //Frog
     data[row][col].ch = c;
 }
 void Matrix::setOcean(int row, int col, char c) {
-    setValue(row, col, 0, c, 1);        //Monkey
-    setValue(row, col, 1, c, 2);        //Bird
-    setValue(row, col, 1, c, 3);        //Fish
-    setValue(row, col, 1, c, 4);        //Frog
+    setWeight(row, col, 0, c, 1);        //Monkey
+    setWeight(row, col, 1, c, 2);        //Bird
+    setWeight(row, col, 1, c, 3);        //Fish
+    setWeight(row, col, 1, c, 4);        //Frog
     data[row][col].ch = c;
 }
 

@@ -23,7 +23,7 @@
     public: 
         Matrix();
         Matrix(int r, int c);
-        void setValue(int row, int col, int val, char c, int animal);
+        void setWeight(int row, int col, int val, char c, int animal);
         void setMountain(int row, int col, char c);
         void setForest(int row, int col, char c);
         void setPlain(int row, int col, char c);

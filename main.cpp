@@ -3,7 +3,7 @@
 #include <vector> 
 
 #include "Utilities.h"
-#include "Animal.h"
+#include "Character.h"
 #include "MatrixAndMap.h"
 #include "Graph.h"
 
