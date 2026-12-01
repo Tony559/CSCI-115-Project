@@ -2,6 +2,7 @@
 #include "MatrixAndMap.h"
 #include "Character.h"
 
+#include <cstdlib>
 #include <iostream>
 #include <stdexcept>
 #include <iomanip>
@@ -101,7 +102,7 @@ void Matrix::setDesert(int row, int col, char c) {
     data[row][col].displayCh = c;
 }
 void Matrix::setOcean(int row, int col, char c) {
-    setWeight(row, col, 0, c, 1);        //Monkey
+    setWeight(row, col, -1, c, 1);        //Monkey
     setWeight(row, col, 1, c, 2);        //Bird
     setWeight(row, col, 1, c, 3);        //Fish
     setWeight(row, col, 1, c, 4);        //Frog
@@ -384,4 +385,74 @@ void Matrix::setHighlighted(int row, int col, bool highlighted) {
 
 void Map::setHighlighted(int row, int col, bool highlighted) {
     weightedMap.setHighlighted(row, col, highlighted);
+}
+
+// move an animal one tile and restore the terrain behind it
+bool Map::moveCharacter(Character& character, int row, int col) {
+    int oldRow = character.posXCurrent;
+    int oldCol = character.posYCurrent;
+
+    // check both coordinates before accessing the map
+    if (oldRow < 0 || oldRow >= 23 ||
+        oldCol < 0 || oldCol >= 28 ||
+        row < 0 || row >= 23 ||
+        col < 0 || col >= 28) {
+        return false;
+    }
+
+    // allow one horizontal or vertical step
+    int rowDifference = std::abs(row - oldRow);
+    int colDifference = std::abs(col - oldCol);
+
+    if (rowDifference + colDifference != 1) {
+        return false;
+    }
+
+    char animal = getCurrChar(oldRow, oldCol);
+    char destination = getCurrChar(row, col);
+    char terrain = getOriginalChar(row, col);
+
+    // do not overwrite another animal
+    if (destination == 'M' || destination == 'B' ||
+        destination == 'F' || destination == 'G') {
+        return false;
+    }
+
+    // check the animal's terrain restrictions
+    bool allowed = false;
+
+    if (animal == 'M') {
+        allowed = terrain != '~' && terrain != '^';
+    }
+    else if (animal == 'B') {
+        allowed = terrain != '.';
+    }
+    else if (animal == 'F') {
+        allowed = terrain == '~';
+    }
+    else if (animal == 'G') {
+        allowed = terrain != '^' && terrain != '.';
+    }
+
+    if (!allowed) {
+        return false;
+    }
+
+    // restore the old tile without changing its original terrain
+    weightedMap.updateDispChar(
+        oldRow, oldCol, getOriginalChar(oldRow, oldCol)
+    );
+
+    // display the animal at the new tile
+    weightedMap.updateDispChar(row, col, animal);
+
+    // remove highlights from the tiles already reached
+    setHighlighted(oldRow, oldCol, false);
+    setHighlighted(row, col, false);
+
+    // save the animal's new position
+    character.posXCurrent = row;
+    character.posYCurrent = col;
+
+    return true;
 }

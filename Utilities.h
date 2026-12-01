@@ -4,8 +4,10 @@
 
 #include <vector>
 #include <string>
+#include <utility>
 
 class Map;
+class Character;
 
 class Node {
     private:
@@ -68,7 +70,8 @@ class PriorityQueue {
 
 void clrscr();
 void menuLoop();
-void moveCharacter(int character);
+void moveCharacter(Map& m, Character& character,
+                   const std::vector<std::pair<int, int>>& path);
 std::string getMenuChoice();
 
 
