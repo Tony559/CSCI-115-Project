@@ -21,6 +21,19 @@ class Node {
         Node(int i, int d);
         Node(int wm, int wb, int wfi, int wfr, char c);
         Node();
+
+		bool operator==(const Node& other) const {
+			return index == other.index && ch == other.ch;
+		}
+};
+struct NodeHash {
+	std::size_t operator()(const Node& other) const {
+	//TODO change me in the future when index is changed to row col
+		std::size_t hash1 = std::hash<int>{}(other.index);
+		std::size_t hash2 = std::hash<char>{}(other.ch);
+
+		return hash1 ^ (hash2 << 1);
+	}
 };
 class PriorityQueue {
     private:

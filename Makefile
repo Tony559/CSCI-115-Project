@@ -14,7 +14,7 @@ Utilities.o: Utilities.cpp Utilities.h
 Character.o: Character.cpp Character.h
 	g++ -c $(WARN) Character.cpp
 
-Graph.o: Graph.cpp Graph.h
+Graph.o: Graph.cpp Graph.h Utilities.h
 	g++ -c $(WARN) Graph.cpp
 
 clean:

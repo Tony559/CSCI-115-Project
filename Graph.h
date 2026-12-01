@@ -14,7 +14,7 @@ class Graph {
 
 public:
 //maps vertices to all their connections
-std::unordered_map<Node, std::list<Node>> adjList;
+std::unordered_map<Node, std::list<Node>, NodeHash> adjList;
 
 
 
