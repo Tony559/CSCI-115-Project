@@ -1,6 +1,7 @@
 #ifndef MATRIXANDMAP_H
 #define MATRIXANDMAP_H
 #include "Utilities.h"
+#include "Character.h"
 #include <iostream>
 #include <string>
 
@@ -46,7 +47,7 @@
         void printColoredMap();
         char getCurrChar(int row, int col);
         char getOriginalChar(int row, int col);
-        void placeCharacter(char c);
+        void placeCharacter(char c, Character& character);
     };
 
 

@@ -239,10 +239,15 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
 
     // place characters randomly
         // validate start positions
-        m.placeCharacter('M');
-        m.placeCharacter('B');
-        m.placeCharacter('F');
-        m.placeCharacter('G');
+        Character monkey;
+        Character bird;
+        Character fish;
+        Character frog;
+        
+        m.placeCharacter('M', monkey);
+        m.placeCharacter('B', bird);
+        m.placeCharacter('F', fish);
+        m.placeCharacter('G', frog);
 
     // select character
         // validate character selection

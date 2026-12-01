@@ -1,5 +1,7 @@
 #include "Utilities.h"
 #include "MatrixAndMap.h"
+#include "Character.h"
+
 #include <iostream>
 #include <stdexcept>
 #include <iomanip>
@@ -301,7 +303,7 @@ char Map::getOriginalChar(int row, int col) {
     return weightedMap.getOldNodeChar(row, col);
 }
 
-void Map::placeCharacter(char c) {
+void Map::placeCharacter(char c, Character& character) {
     static std::mt19937 generator(std::random_device{}());
 
     std::uniform_int_distribution<int> randomRow(0, 22);
@@ -342,4 +344,7 @@ void Map::placeCharacter(char c) {
     } while (!validSpot);
 
     weightedMap.updateDispChar(row, col, c);
+    character.posXCurrent = row;
+    character.posYCurrent = col;
+
 }
