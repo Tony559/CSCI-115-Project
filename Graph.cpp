@@ -11,6 +11,12 @@ void Graph::insert(Node c, std::list<std::pair<Node, int>> li) {
 	adjList.insert({c, li});
 }
 
+void Graph::insert(Node c, Node insertNode, int edgeWeight) {
+	Graph::insert(c);
+	adjList[c].push_back({insertNode, edgeWeight});
+
+}
+
 void Graph::insertEdge(Node c, std::pair<Node, int> toInsert) {
 	if(adjList.find(c) == adjList.end()) {
 //		std::cout << "Vertice " << c << " does not exist." << std::endl;
@@ -92,40 +98,44 @@ void Graph::constructGraphFromMatrix(const Matrix& m) {
 			else if(c == '~') from = OCEAN;
 
 			if(up > 0) { //up case, top row
+			//	std::cout << "up case\n";
 				char c = m.at(up,x).ch;
 				if(c == ' ') to = PLAINS;
 				else if(c == '^') to = HIGH_MOUNTAIN;
 				else if(c == '\"') to = FOREST;
 				else if(c == '~') to = OCEAN;
-				this->insertEdge(m.at(y,x), {m.at(up, x), edgeCost[from][to]});
+				this->insert(m.at(y,x), m.at(up, x), edgeCost[from][to]);
 
 
 			}
 			if(down < m.getRows() - 1) { //down case, bottom rowi
+		//		std::cout << "down case\n";
 				char c = m.at(down,x).ch;
 				if(c == ' ') to = PLAINS;
 				else if(c == '^') to = HIGH_MOUNTAIN;
 				else if(c == '\"') to = FOREST;
 				else if(c == '~') to = OCEAN;
 
-				this->insertEdge(m.at(y,x), {m.at(down, x), edgeCost[from][to]});
+				this->insert(m.at(y,x), m.at(down, x), edgeCost[from][to]);
 			}			
 			if(left > 0) { // left side
+			//	std::cout << "left case\n";
 				char c = m.at(y,left).ch;
 				if(c == ' ') to = PLAINS;
 				else if(c == '^') to = HIGH_MOUNTAIN;
 				else if(c == '\"') to = FOREST;
 				else if(c == '~') to = OCEAN;
-				this->insertEdge(m.at(y,x),{m.at(y,left), edgeCost[from][to]});
+				this->insert(m.at(y,x),m.at(y,left), edgeCost[from][to]);
 			}
 			if(right < m.getRows() - 1) { //right side
+			//	std::cout << "right case\n";
 				char c = m.at(y,right).ch;
 				if(c == ' ') to = PLAINS;
 				else if(c == '^') to = HIGH_MOUNTAIN;
 				else if(c == '\"') to = FOREST;
 				else if(c == '~') to = OCEAN;
 
-				this->insertEdge(m.at(y,x), {m.at(y,right), edgeCost[from][to]});
+				this->insert(m.at(y,x), m.at(y,right), edgeCost[from][to]);
 			}
 		}
 	}

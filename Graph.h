@@ -38,7 +38,9 @@ std::unordered_map<Node, std::list<std::pair<Node, int>>, NodeHash> adjList;
 
 
 void insert(Node c); //inserts a vertice
-void insert(Node c, std::list<std::pair<Node, int>>edges);
+void insert(Node c, std::list<std::pair<Node, int>> edges);
+void insert(Node c, Node insertNode, int edgeWeight);
+
 void insertEdge(Node c, std::pair<Node, int> toInsert);
 
 void removeEdge(Node c, Node toRemove);

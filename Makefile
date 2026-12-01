@@ -1,8 +1,8 @@
 OBJ = Utilities.o Character.o MatrixAndMap.o Graph.o
 WARN = -Wall -Wextra -Wpedantic
 
-main: Utilities.o Character.o MatrixAndMap.o Graph.o Utilities.h Character.h MatrixAndMap.h Graph.h
-	g++ -O2 $(WARN) $(OBJ) main.cpp -o main
+main: Utilities.o Character.o MatrixAndMap.o Graph.o Utilities.h Character.h MatrixAndMap.h Graph.h main.cpp
+	g++ -O0 $(WARN) $(OBJ) main.cpp -o main
 
 
 MatrixAndMap.o: MatrixAndMap.cpp MatrixAndMap.h Character.h 
