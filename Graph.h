@@ -54,6 +54,7 @@ void display() const;
 
 void constructGraphFromMatrix(const Matrix& m);
 
+std::vector<std::pair<int, int>> dijkstra(Character& currCharacter, int rowDest, int colDest, const Map& map);
 
 };
 

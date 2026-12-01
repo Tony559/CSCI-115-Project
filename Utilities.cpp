@@ -1,6 +1,7 @@
 #include "Utilities.h"
 #include "MatrixAndMap.h"
 #include "Character.h"
+#include "Graph.h"
 
 #include <iostream>
 #include <vector>
@@ -333,6 +334,9 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
     m.placeCharacter('F', fish);
     m.placeCharacter('G', frog);
 
+    Graph graph;
+    graph.constructGraphFromMatrix(m.weightedMap);
+
     bool playing = true;
 
     while (playing) {
@@ -351,26 +355,28 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
         if (destination.empty()) {
             return;
         }
-
-        // Dijkstra fills this from current position to destination
-        std::vector<std::pair<int, int>> pi;
-
-        // call Dijkstra function here to populate pi
-        // use the selected animal's updated position as the start
-
-        if (currCharacter == "Monkey") {
-            moveCharacter(m, monkey, pi);
+        std::istringstream coordinates(destination);
+        char opening, comma, closing;
+        int rowDest, colDest;
+        if (!(coordinates >> opening >> rowDest >> comma >> colDest >> closing)) {
+            return;
         }
-        else if (currCharacter == "Bird") {
-            moveCharacter(m, bird, pi);
-        }
-        else if (currCharacter == "Fish") {
-            moveCharacter(m, fish, pi);
-        }
-        else if (currCharacter == "Frog") {
-            moveCharacter(m, frog, pi);
-        }
+        // use the actual character object so its current position stays updated
+        Character* selected = nullptr;
+        if (currCharacter == "Monkey") selected = &monkey;
+        else if (currCharacter == "Bird") selected = &bird;
+        else if (currCharacter == "Fish") selected = &fish;
+        else if (currCharacter == "Frog") selected = &frog;
 
+        if (selected != nullptr) {
+            selected->posXDest = rowDest;
+            selected->posYDest = colDest;
+
+            // Dijkstra reconstructs the coordinate path from its predecessor table
+            std::vector<std::pair<int, int>> pi = graph.dijkstra(*selected, rowDest, colDest, m);
+
+            moveCharacter(m, *selected, pi);
+        }
         // movement finished, was stopped, or no path was found
         bool validChoice = false;
 
