@@ -181,9 +181,90 @@ bool PriorityQueue::contains(int index) const {
 
 
 
-void moveCharacter(int character) {
+// move along the path one step per input
+void moveCharacter(Map& m, Character& character,
+                   const std::vector<std::pair<int, int>>& path) {
+    if (path.empty()) {
+        std::cout << "No path found." << std::endl;
+        return;
+    }
 
+    // the first coordinate must be the animal's current position
+    if (path.front().first != character.posXCurrent ||
+        path.front().second != character.posYCurrent) {
+        std::cout << "Path does not start at the character."
+                  << std::endl;
+        return;
+    }
+
+    // highlight the path
+    for (const auto& coordinate : path) {
+        m.setHighlighted(coordinate.first, coordinate.second, true);
+    }
+
+    // the starting tile has already been reached
+    m.setHighlighted(character.posXCurrent,
+                     character.posYCurrent, false);
+
+    std::size_t nextStep = 1;
+    bool stopped = false;
+    std::string message;
+    std::string input;
+
+    clrscr();
+    m.printColoredMap();
+
+    while (nextStep < path.size() && !stopped) {
+        std::cout << "Space then Enter: move one tile | "
+                     "Q then Enter: stop" << std::endl;
+
+        // do not use std::ws because the space is our movement input
+        if (!std::getline(std::cin, input)) {
+            stopped = true;
+            message = "Input closed.";
+        }
+        else if (input == "q" || input == "Q") {
+            stopped = true;
+            message = "Movement stopped.";
+        }
+        else if (input == " ") {
+            int row = path[nextStep].first;
+            int col = path[nextStep].second;
+
+            if (m.moveCharacter(character, row, col)) {
+                nextStep++;
+            }
+            else {
+                stopped = true;
+                message = "Movement stopped: the next tile is blocked "
+                          "or the path is invalid.";
+            }
+
+            clrscr();
+            m.printColoredMap();
+        }
+        else {
+            std::cout << "Invalid input. Enter one space to move, "
+                         "or Q to stop." << std::endl;
+        }
+    }
+
+    // clear the remaining path when finished or stopped
+    for (const auto& coordinate : path) {
+        m.setHighlighted(coordinate.first, coordinate.second, false);
+    }
+
+    clrscr();
+    m.printColoredMap();
+
+    if (nextStep == path.size()) {
+        std::cout << "Destination reached." << std::endl;
+    }
+    else {
+        std::cout << message << std::endl;
+    }
 }
+
 void clrscr() {
     std::cout << "\033[2J\033[1;1H";
 }
@@ -252,20 +333,99 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
     m.placeCharacter('F', fish);
     m.placeCharacter('G', frog);
 
-    // select character
+    bool playing = true;
+
+    while (playing) {
+        clrscr();
+        m.printColoredMap();
+
+        // select the animal and destination
+        std::string currCharacter = selectCharacter(m);
+
+        if (currCharacter.empty()) {
+            return; // input was closed
+        }
+
+        std::string destination = selectCoordinate(m);
+
+        if (destination.empty()) {
+            return;
+        }
+
+        // Dijkstra fills this from current position to destination
+        std::vector<std::pair<int, int>> pi;
+
+        // call your Dijkstra function here to populate pi
+        // use the selected animal's updated position as the start
+
+        if (currCharacter == "Monkey") {
+            moveCharacter(m, monkey, pi);
+        }
+        else if (currCharacter == "Bird") {
+            moveCharacter(m, bird, pi);
+        }
+        else if (currCharacter == "Fish") {
+            moveCharacter(m, fish, pi);
+        }
+        else if (currCharacter == "Frog") {
+            moveCharacter(m, frog, pi);
+        }
+
+        // movement finished, was stopped, or no path was found
+        bool validChoice = false;
+
+        while (!validChoice) {
+            std::cout << "Select another character? Y to continue, "
+                         "Q to return to the main menu: ";
+
+            std::string choice;
+
+            if (!std::getline(std::cin >> std::ws, choice)) {
+                return;
+            }
+
+            if (choice == "Y" || choice == "y") {
+                validChoice = true;
+            }
+            else if (choice == "Q" || choice == "q") {
+                validChoice = true;
+                playing = false;
+            }
+            else {
+                std::cout << "Invalid input: Enter Y or Q."
+                          << std::endl;
+            }
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   // select character
         // validate character selection
-    m.printColoredMap();
-    std::string currCharacter = selectCharacter(m);
+
     
     // select coordinate
-    std::string destination = selectCoordinate(m);
+
         // validate coordinate selection
 
     // use dijkstra to calculate shortest path
 
         // save path
     
-        std::vector<std::pair<int, int>> pi;
+
     // pi.push_back(std::make_pair(0, 0));
     // pi.push_back(std::make_pair(0, 1));
     // pi.push_back(std::make_pair(0, 2));
@@ -276,18 +436,13 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
         // function that goes to the nodes on the map and updates the bool variable based on saved path pairs
        
         // highlight each coordinate in the path
-        for (const auto& coordinate : pi) {
-            int row = coordinate.first;
-            int col = coordinate.second;
 
-            m.setHighlighted(row, col, true);
-        }
-
-        clrscr();
-        m.printColoredMap();
 
         // std::cout << "skibidi: ";
         // std::getline(std::cin >> std::ws, input);
+
+
+
 
     // loop where space moves the character, update map every time
 
@@ -305,7 +460,7 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
 
     // loop to select character or end game
 
-}
+
 
 std::string selectCharacter(Map m) {
     std::string input;

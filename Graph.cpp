@@ -7,11 +7,11 @@ void Graph::insert(Node c) {
 	//if it's already in there it does nothing
 }
 
-void Graph::insert(Node c, std::list<Node> li) {
+void Graph::insert(Node c, std::list<std::pair<Node, int>> li) {
 	adjList.insert({c, li});
 }
 
-void Graph::insertEdge(Node c, Node toInsert) {
+void Graph::insertEdge(Node c, std::pair<Node, int> toInsert) {
 	if(adjList.find(c) == adjList.end()) {
 //		std::cout << "Vertice " << c << " does not exist." << std::endl;
 		return;
@@ -27,7 +27,7 @@ void Graph::removeEdge(Node c, Node toRemove) {
 	}
 
 	for(auto it = adjList[c].begin(); it != adjList[c].end();) {
-		if(*it == toRemove) {
+		if(it->first == toRemove) {
 			adjList[c].erase(it);
 			return;
 		}
@@ -38,23 +38,23 @@ void Graph::remove(Node c) {
 	adjList.erase(c);
 }
 
-std::pair<Node, Node> Graph::getEdge(Node c, Node d) const {
+std::pair<Node, int> Graph::getEdge(Node c, Node d) const {
 	//Get the edge between c and d
 
 	if(adjList.find(c) == adjList.end()) {
 		//std::cout << "Vertice " << c << " does not exist." << std::endl;
-		return {{0,0},{0,0}};
+		return {{0,0},0};
 	}
 	//c doesn't exist return 0 0
 
 	for(const auto& q : adjList.at(c)) {
-		if(q == d) return {c, d};
+		if(q.first == d) return {q.first, q.second}; //node, int
 	}
 //	std::cout << "No edge exists between, " << c << " and " << d << std::endl;
-	return {{0,0}, {0,0}};	
+	return {{0,0}, 0};	
 }
 
-std::list<Node> Graph::getAdjacentVert(Node c) const {
+std::list<std::pair<Node, int>> Graph::getAdjacentVert(Node c) const {
 	if(adjList.find(c) == adjList.end()) return {};
 	return adjList.at(c);
 
