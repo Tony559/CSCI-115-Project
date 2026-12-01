@@ -4,6 +4,7 @@
 #include <stdexcept>
 #include <iomanip>
 #include <fstream>
+#include <random>
 
 #define ESC "\033["
 #define RESET "\033[0m"
@@ -69,6 +70,7 @@ void Matrix::setMountain(int row, int col, char c) {
     setWeight(row, col, 0, c, 3);        //Fish
     setWeight(row, col, 0, c, 4);        //Frog
     data[row][col].ch = c;
+    data[row][col].displayCh = c;
 }
 void Matrix::setForest(int row, int col, char c) {
     setWeight(row, col, 1, c, 1);        //Monkey
@@ -76,6 +78,7 @@ void Matrix::setForest(int row, int col, char c) {
     setWeight(row, col, 0, c, 3);        //Fish
     setWeight(row, col, 2, c, 4);        //Frog
     data[row][col].ch = c;
+    data[row][col].displayCh = c;
 }
 void Matrix::setPlain(int row, int col, char c) {
     setWeight(row, col, 1, c, 1);        //Monkey
@@ -83,6 +86,7 @@ void Matrix::setPlain(int row, int col, char c) {
     setWeight(row, col, 0, c, 3);        //Fish
     setWeight(row, col, 3, c, 4);        //Frog
     data[row][col].ch = c;
+    data[row][col].displayCh = c;
 }
 void Matrix::setDesert(int row, int col, char c) {
     setWeight(row, col, 3, c, 1);        //Monkey
@@ -90,6 +94,7 @@ void Matrix::setDesert(int row, int col, char c) {
     setWeight(row, col, 0, c, 3);        //Fish
     setWeight(row, col, 0, c, 4);        //Frog
     data[row][col].ch = c;
+    data[row][col].displayCh = c;
 }
 void Matrix::setOcean(int row, int col, char c) {
     setWeight(row, col, 0, c, 1);        //Monkey
@@ -97,6 +102,7 @@ void Matrix::setOcean(int row, int col, char c) {
     setWeight(row, col, 1, c, 3);        //Fish
     setWeight(row, col, 1, c, 4);        //Frog
     data[row][col].ch = c;
+    data[row][col].displayCh = c;
 }
 
 // return an element from the matrix
@@ -278,4 +284,62 @@ Matrix Map::fileToWeightedMap(std::string file) {
 
 void Map::printColoredMap() { 
     weightedMap.print(1, -1);
+}
+char Matrix::getCurrNodeChar(int row, int col) { 
+    return data[row][col].displayCh;
+}
+char Matrix::getOldNodeChar(int row, int col) { 
+    return data[row][col].ch;
+}
+void Matrix::updateDispChar(int row, int col, char c) {
+    data[row][col].displayCh = c;
+}
+char Map::getCurrChar(int row, int col) {
+    return weightedMap.getCurrNodeChar(row, col);
+}
+char Map::getOriginalChar(int row, int col) {
+    return weightedMap.getOldNodeChar(row, col);
+}
+
+void Map::placeCharacter(char c) {
+    static std::mt19937 generator(std::random_device{}());
+
+    std::uniform_int_distribution<int> randomRow(0, 22);
+    std::uniform_int_distribution<int> randomCol(0, 27);
+
+    // prevent an endless loop for an unknown character
+    if (c != 'M' && c != 'B' && c != 'F' && c != 'G') {
+        return;
+    }
+
+    int row;
+    int col;
+    bool validSpot = false;
+
+    do {
+        row = randomRow(generator);
+        col = randomCol(generator);
+
+        char current = getCurrChar(row, col);
+        char terrain = getOriginalChar(row, col);
+
+        bool occupied = current == 'M' || current == 'B' || current == 'F' || current == 'G';
+
+        if (!occupied) {
+            if (c == 'M') {
+                validSpot = terrain != '~' && terrain != '^';
+            }
+            else if (c == 'B') {
+                validSpot = terrain != '.';
+            }
+            else if (c == 'F') {
+                validSpot = terrain == '~';
+            }
+            else if (c == 'G') {
+                validSpot = terrain != '^' && terrain != '.';
+            }
+        }
+    } while (!validSpot);
+
+    weightedMap.updateDispChar(row, col, c);
 }

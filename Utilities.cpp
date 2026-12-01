@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <cctype>
+#include <sstream>
 
 Node::Node(int i, int d) { 
     index = i;
@@ -238,10 +239,14 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
 
     // place characters randomly
         // validate start positions
+        m.placeCharacter('M');
+        m.placeCharacter('B');
+        m.placeCharacter('F');
+        m.placeCharacter('G');
 
     // select character
         // validate character selection
-    std::string currCharacter = selectCharacter();
+    std::string currCharacter = selectCharacter(m);
 
         
 
@@ -267,7 +272,7 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
 
 }
 
-std::string selectCharacter() {
+std::string selectCharacter(Map m) {
     std::string input;
 
     while (true) {
@@ -293,8 +298,37 @@ std::string selectCharacter() {
         else if (input == "frog") {
             return "Frog";
         }
-        else if (input.front() == '(' && input.back() == ')') {
-            // TODO: validate coordinates and find the character
+        else {
+            std::istringstream coordinates(input);
+            int row, col;
+            char opening, comma, closing;
+
+            // check the format: (row,col)
+            if (coordinates >> opening >> row >> comma >> col >> closing) {
+                coordinates >> std::ws;
+
+                // check punctuation, extra text, and map boundaries
+                if (opening == '(' && comma == ',' && closing == ')' &&
+                    coordinates.eof() &&
+                    row >= 0 && row < 23 && col >= 0 && col < 28) {
+
+                    char character = m.getCurrChar(row, col);
+
+                    if (character == 'M') {
+                        return "Monkey";
+                    }
+                    else if (character == 'B') {
+                        return "Bird";
+                    }
+                    else if (character == 'F') {
+                        return "Fish";
+                    }
+                    else if (character == 'G') {
+                        return "Frog";
+                    }
+                    // terrain characters fall through to invalid input
+                }
+            }
         }
 
         std::cout << "Invalid input: Valid inputs are Monkey, Bird, Fish, or Frog" << std::endl;

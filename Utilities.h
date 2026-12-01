@@ -5,6 +5,7 @@
 #include <vector>
 #include <string>
 
+class Map;
 
 class Node {
     private:
@@ -17,6 +18,7 @@ class Node {
         int weightBird;
         int weightFish;
         int weightFrog;
+        char displayCh;
         char ch;
         Node(int i, int d);
         Node(int wm, int wb, int wfi, int wfr, char c);
@@ -68,7 +70,7 @@ std::string getMenuChoice();
 
 
 void startGame(std::vector<std::string> mapNames, int currMap);
-    std::string selectCharacter();
+    std::string selectCharacter(Map m);
 
 std::string importMap();
 int selectMap(std::vector<std::string> mapNames);
