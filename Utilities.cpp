@@ -355,7 +355,7 @@ void startGame(std::vector<std::string> mapNames, int currMap) {
         // Dijkstra fills this from current position to destination
         std::vector<std::pair<int, int>> pi;
 
-        // call your Dijkstra function here to populate pi
+        // call Dijkstra function here to populate pi
         // use the selected animal's updated position as the start
 
         if (currCharacter == "Monkey") {
