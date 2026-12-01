@@ -21,7 +21,7 @@ int main() {
 
     string menuInput;
     vector<string> mapNames = {"map1.txt", "map2.txt", "map3.txt"};
-    // int currMap = 1;
+    int currMap = 1;
     do {
         menuLoop();
         menuInput = getMenuChoice();
@@ -30,7 +30,7 @@ int main() {
         } else if (menuInput == "2") {
             importMap();
         } else if (menuInput == "3") {
-            selectMap();
+            currMap = selectMap(mapNames);
         } else if (menuInput == "4") { //menuInput == "4"
             viewRules();
         } 

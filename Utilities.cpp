@@ -1,7 +1,8 @@
 #include "Utilities.h"
 #include "MatrixAndMap.h"
-#include <string>
 #include <iostream>
+#include <vector>
+#include <string>
 
 Node::Node(int i, int d) { 
     index = i;
@@ -245,9 +246,36 @@ std::string importMap() {
     return fileName;
 }
 
-void selectMap() {
-    clrscr();
+int selectMap(std::vector<std::string> mapNames) {
     //choose between map vector, including imported maps from the user
+    std::string input = "";
+    int n = 0;
+    while (!(input == "y" || input == "Y")) {
+        clrscr();
+        if (input == "q") { // q to go left
+            n--; 
+            if (n == -1) { // if n overflows vector to left, set to end of vector
+                n = mapNames.size() - 1;
+            }
+        } 
+        else if (input == "e") { // e to go right
+            n++;
+            if (n == mapNames.size()) { // if n overflows vector to right, set to start of vector
+                n = 0;
+            }
+        }
+        
+
+        Map m(mapNames.at(n));
+        m.printColoredMap();
+        std::cout << "Enter 'y' to select current map" << std::endl
+                  << "Enter 'q' to view previous map" << std::endl
+                  << "Enter 'e' to view next map" << std::endl;
+        std::cout << "Input: ";
+        std::cin >> input;
+        
+    }
+    return n;
     
 }
 

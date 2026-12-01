@@ -1,7 +1,10 @@
-#include <string>
 
 #ifndef UTILITIES_H
 #define UTILITIES_H
+
+#include <vector>
+#include <string>
+
 
 class Node {
     private:
@@ -54,7 +57,7 @@ std::string getMenuChoice();
 
 void startGame();
 std::string importMap();
-void selectMap();
+int selectMap(std::vector<std::string> mapNames);
 void viewRules();
 
 #endif

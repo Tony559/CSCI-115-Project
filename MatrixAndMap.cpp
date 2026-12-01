@@ -221,7 +221,7 @@ Map::Map() {
 }
 Map::Map(std::string file) { 
     weightedMap = fileToWeightedMap(file);
-    weightedMap.print(1, -1);
+    
 }
 
 Matrix Map::fileToWeightedMap(std::string file) {
@@ -277,5 +277,5 @@ Matrix Map::fileToWeightedMap(std::string file) {
 }
 
 void Map::printColoredMap() { 
-
+    weightedMap.print(1, -1);
 }
