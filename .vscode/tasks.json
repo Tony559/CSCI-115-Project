@@ -11,7 +11,7 @@
                 "/Fe${fileDirname}\\${fileBasenameNoExtension}.exe",
                 "${workspaceFolder}\\main.cpp",
                 "${workspaceFolder}\\Utilities.cpp",
-                "${workspaceFolder}\\Animal.cpp",
+                "${workspaceFolder}\\Character.cpp",
                 "${workspaceFolder}\\MatrixAndMap.cpp",
                 "${workspaceFolder}\\Graph.cpp",
                 "${file}"
