@@ -12,6 +12,7 @@ class Node {
         
     
     public:
+		int row, col;
         int index;
         int dist;
         int weightMonkey;
@@ -25,13 +26,13 @@ class Node {
         Node();
 
 		bool operator==(const Node& other) const {
-			return index == other.index && ch == other.ch;
+			return row == other.row && col == other.col && ch == other.ch;
 		}
 };
 struct NodeHash {
 	std::size_t operator()(const Node& other) const {
 	//TODO change me in the future when index is changed to row col
-		std::size_t hash1 = std::hash<int>{}(other.index);
+		std::size_t hash1 = std::hash<int>{}(other.row);
 		std::size_t hash2 = std::hash<char>{}(other.ch);
 
 		return hash1 ^ (hash2 << 1);
